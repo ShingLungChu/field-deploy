@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "field-deploy"
+version = "0.15.0"
+description = "离线现场部署工作台"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+  "cryptography==47.0.0", "paramiko==3.5.1", "fastapi==0.136.1",
+  "uvicorn==0.46.0", "openpyxl==3.1.5", "python-multipart==0.0.20"
+]
+
+[project.scripts]
+field-deploy = "field_deploy.cli:main"
+
+[tool.setuptools]
+packages = ["field_deploy"]
+
+[tool.setuptools.package-data]
+field_deploy = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

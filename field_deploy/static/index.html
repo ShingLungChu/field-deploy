@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light"><title>现场部署工作台 · Field Deploy</title>
+  <link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/retry.css"><script src="/static/retry.js" defer></script><link rel="stylesheet" href="/static/workbench.css"><link rel="stylesheet" href="/static/maintenance.css"><link rel="stylesheet" href="/static/business.css"><link rel="stylesheet" href="/static/application-batch.css"><link rel="stylesheet" href="/static/project-versions.css"><script src="/static/project-versions.js" defer></script><script src="/static/application-batch.js" defer></script><script src="/static/business.js" defer></script><script src="/static/lists.js" defer></script><script src="/static/deployment.js" defer></script><script src="/static/workspace.js" defer></script>
+<script src="/static/maintenance.js" defer></script><script src="/static/forms.js" defer></script><script src="/static/app.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳转到主内容</a>
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><b></b><b></b><b></b><b></b></span><div>现场部署工作台<small>FIELD DEPLOY</small></div></div>
+  <div class="project-label">当前项目</div><label class="sr-only" for="project-select">当前项目</label><select id="project-select"><option value="">选择项目</option></select>
+  <nav aria-label="主导航">
+    <button data-view="servers" class="active"><span data-icon="server"></span>服务器维护</button>
+    <button data-view="apps"><span data-icon="box"></span>应用元数据</button>
+    <button data-view="versions"><span data-icon="versions"></span>项目版本统计</button>
+    <button data-view="deploy"><span data-icon="upload"></span>物料部署</button>
+    <button data-view="jobs"><span data-icon="list"></span>任务与日志<span id="running-count" class="nav-count"></span></button>
+    <button data-view="dictionary"><span data-icon="list"></span>数据字典</button>
+  </nav>
+  <div class="workspace-tools" aria-label="项目辅助功能"><button data-view="overview">项目总览与约定</button><button data-view="offline">Linux / macOS 离线包</button></div>
+  <div class="side-bottom"><span class="offline-dot"></span>本地离线工作空间<p>配置与记录保存在本机</p><button id="lock-btn" class="quiet">锁定凭据库</button><span class="version">v0.15.0</span></div>
+</aside>
+<main id="main" tabindex="-1">
+  <header class="topbar"><div class="breadcrumb"><span id="project-crumb">尚未选择项目</span><span>/</span><strong id="view-crumb">服务器维护</strong></div><div class="local-badge">LOCAL WORKSPACE</div></header>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <div id="content"></div>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+<div id="gate" class="gate">
+ <section class="unlock-card">
+   <div class="eyebrow">FIELD DEPLOY / 离线交付工具</div><h1>把现场部署，<br>接上最后一公里。</h1>
+   <p>整理服务器、确认部署计划、追踪启动结果。<br>在一个本地工作台里完成。</p>
+   <form id="unlock-form" novalidate><label for="passphrase" id="pass-label">设置本地主口令</label><input id="passphrase" name="passphrase" type="password" autocomplete="current-password" minlength="12" required placeholder="至少 12 个字符"><div id="passphrase-error" class="field-error" role="alert"></div><p class="hint">口令用于解锁服务器密码，程序不保存主口令。请妥善保管。</p><div id="unlock-error" class="error" role="alert"></div><button class="primary" id="unlock-btn">创建并解锁</button></form>
+   <div class="unlock-footer">SM4 加密存储 <span>·</span> Windows / Linux / macOS <span>·</span> 无云端依赖</div>
+ </section><div class="gate-decoration" aria-hidden="true"><div>01<span>准备服务器与部署元数据</span></div><div>02<span>校验物料并确认部署模式</span></div><div>03<span>验证备份、部署与启动结果</span></div></div>
+</div>
+</body></html>

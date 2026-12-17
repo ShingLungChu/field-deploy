@@ -1,0 +1,10 @@
+{
+  "reports": [
+    "PASS: multi-page selection, host filtering, failed SSH result with diagnostics, first pin saved only on confirmation",
+    "PASS: initial template, both current-project downloads after switching project",
+    "PASS: real API application scan with simulated SSH, invalid path, duplicate scan, partial failure, dictionary creation, opt-in fill, manual selection, refreshed deployment roots",
+    "PASS: cancel and confirm remove only one configuration, restore deployment roots",
+    "PASS: required server group marker, redacted report download, responsive server picker at 1024, 700 and 420 px"
+  ],
+  "pageErrors": []
+}

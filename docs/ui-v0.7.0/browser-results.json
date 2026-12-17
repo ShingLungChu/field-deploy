@@ -1,0 +1,119 @@
+{
+  "reports": [
+    "T1 PASS: ordered navigation, default page, auxiliary pages, 125-row pagination",
+    "T2 PASS: inline required errors, no empty save, secret not echoed, optional/pinned fingerprint, changed/closed-form response guards",
+    "T3 PASS: enabled dropdowns, existing disabled reference, automatic/custom logs, advanced inline integer validation, copy editor",
+    "T4 PASS: full-width material/hosts, folded roots, cross-page roots, invalid roots reveal/focus; no deployment requests",
+    "T5 PASS: independent history filters/pages, 125 records reachable, collected-log query, single-page pager, focus-preserving refresh, timeout timing, three detail tabs and arrow navigation",
+    "T6 PASS: initialization candidates, duplicates skipped, merged template, disabled status retained, readonly identifier, maintenance accessible",
+    "Layout PASS: five pages at 1440/1024/700px; no document-level horizontal overflow or JavaScript exceptions"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "query": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/connection-test",
+      "query": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/connection-test",
+      "query": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/connection-test",
+      "query": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/connection-test",
+      "query": ""
+    },
+    {
+      "method": "PUT",
+      "path": "/api/projects/sandbox/servers/srv-1",
+      "query": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "query": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "query": "?page=1&page_size=20&project_id=sandbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "query": "?page=2&page_size=20&project_id=sandbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "query": "?page=1&page_size=20&project_id=sandbox&has_log=yes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "query": "?page=1&page_size=20&project_id=sandbox&q=job-0&has_log=yes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "query": "?page=2&page_size=20&project_id=sandbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "query": "?page=7&page_size=20&project_id=sandbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "query": "?page=7&page_size=20&project_id=sandbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs/job-0",
+      "query": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs/job-0",
+      "query": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/sandbox/modules/initialize",
+      "query": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "query": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "query": "?page=7&page_size=20&project_id=sandbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "query": "?page=7&page_size=20&project_id=sandbox"
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "query": "?page=7&page_size=20&project_id=sandbox"
+    }
+  ],
+  "pageErrors": []
+}

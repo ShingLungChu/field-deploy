@@ -1,0 +1,48 @@
+/* Cross-page application selection and scoped, centered confirmations. */
+.app-selection,.app-count,.batch-field-summary,.batch-label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.app-selection{justify-content:space-between;padding:11px 14px;border:1px solid #dce9e9;background:#f3f9f9;border-radius:8px;margin:12px 0}
+.app-count,.batch-field-summary{color:#145b60;font-size:13px}
+.app-count button{background:none;color:var(--teal);border:0;padding:4px 6px;min-height:28px}
+.app-selection button.batch-danger{color:#ab2a3a}
+.app-selection button.batch-danger:enabled:hover{background:#fff0f1;border-color:#d6838c}
+.app-selection button:disabled{cursor:default;opacity:.55}
+#apps-list-result .app-table .app-tick{width:40px;min-width:40px;padding:0 6px 0 12px;text-align:center;vertical-align:middle}
+.app-table input[type=checkbox],.batch-label input[type=checkbox]{accent-color:var(--teal);height:16px;width:16px;cursor:pointer;flex-shrink:0;margin:0}
+.app-table .app-selected>td{background:#ebf7f5}
+.app-table .app-selected>td:first-child{box-shadow:inset 3px 0 var(--teal)}
+.app-table .actions{flex-wrap:wrap;gap:5px}
+dialog.app-modal{margin:auto;position:fixed;inset:0;width:min(810px,calc(100vw - 36px));height:fit-content;max-height:calc(100dvh - 56px);border-radius:13px;overflow:auto;overscroll-behavior:contain}
+dialog.app-modal:has(.remove-confirm),dialog.app-modal:has(.review-info){width:min(600px,calc(100vw - 36px))}
+.app-modal .dialog-head p{max-width:690px}
+.app-modal .dialog-footer{margin-top:18px}
+.batch-scope{border-radius:8px;background:var(--tint);color:#164f54;margin:0}
+.batch-scope summary{padding:11px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.batch-scope ul{margin:0;list-style:none;padding:0 14px 8px;max-height:min(245px,27vh);overflow:auto}
+.batch-scope li{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;padding:9px 0;border-top:1px solid #d3e6e6;font-size:12px;overflow-wrap:anywhere}
+.batch-scope li span{color:#486273}
+.batch-scope li code{flex:1 1 40%;text-align:right;font-size:12px}
+.batch-field-summary{justify-content:space-between;margin:17px 0 10px;color:var(--ink)}
+.batch-field-summary span{color:var(--teal)}
+.batch-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.batch-wide{grid-column:1/-1}
+.batch-control{border:1px solid var(--line);padding:10px 12px;border-radius:8px;min-width:0}
+.batch-control.batch-editing{background:#f6fbfa;border-color:#6ab8b5}
+.batch-control .batch-label{font-size:13px;font-weight:600;line-height:1.5;gap:6px;margin:0 0 7px;cursor:pointer}
+.batch-label code{margin-left:auto;color:#546f7f;overflow-wrap:anywhere;font-size:11px;font-weight:400}
+.batch-control .field{gap:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.batch-control .field :is(input,select){width:100%;min-width:0;font-size:13px;height:34px}
+.batch-control .field :disabled{color:#698091;background:#f4f7f9}
+.batch-control .field [hidden],.batch-label [hidden],.batch-label .field-error:empty{display:none}
+#batch-service-mode+input:not([hidden]){margin-top:6px}
+.app-modal .note small{display:block;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .batch-fields{grid-template-columns:1fr}
+ dialog.app-modal{max-height:calc(100dvh - 20px);width:calc(100vw - 20px)}
+ .batch-scope li code{flex-basis:100%;text-align:left}
+ .app-selection .actions{flex-wrap:wrap}
+}
+@media(min-width:1025px){
+ .app-selection{position:sticky;top:4px;z-index:4;box-shadow:0 2px 4px #17404c08}
+}
+.app-modal .batch-fields .field-error:not(:empty){display:block;line-height:1.55;margin-top:4px}
+.app-modal .batch-label:has(input:checked) code{color:var(--teal)}

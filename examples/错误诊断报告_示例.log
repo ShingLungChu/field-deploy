@@ -1,0 +1,47 @@
+示例说明：这是沙盒模拟失败生成的报告，未连接或部署真实服务器。
+
+现场部署工作台 · 错误诊断报告
+================================================================
+结论：未发现本次启动成功日志
+错误代码：FD-START-003
+报告编号：ERR-20261125-110537-92826363
+发生时间：2026-11-25T11:05:37+00:00（UTC）
+失败阶段：检查本次启动日志 [log]
+任务编号：sandbox-example-job
+操作：物料部署 [deploy]
+项目 / 应用：demo / account-service
+目标：192.0.2.10:22:/data/apps/account-service
+
+原始错误
+启动日志检查超时：180 秒内没有匹配“启动成功”或“start account-service success”
+
+当前影响
+任务已进入清理、替换或重启阶段。请核对当前文件和进程状态，不要直接重复部署。
+
+可能原因（待现场核实）
+应用尚未启动完成，或日志路径、编码、成功关键字不匹配。
+
+建议排查顺序
+1. 查看本次重启后产生的应用日志，不以旧的成功日志判断。
+2. 核对日志完整路径、编码、日志轮转方式和成功文本。
+3. 如应用确实需要更长时间，调整启动超时后重新监测。
+
+定位入口
+备份目录：/data/field-deploy-backups/demo/account-service/20261125T100000Z_incremental_sandbox-example-job
+远端任务目录：/tmp/field-deploy/demo/account-service/sandbox-example-job
+远端阶段记录：/tmp/field-deploy/demo/account-service/sandbox-example-job/journal.json
+重启脚本输出：/tmp/field-deploy/demo/account-service/sandbox-example-job/restart-output.log（执行过重启时）
+前序事件：应用进程和监听端口检查通过
+
+事件时间线
+2026-11-25T10:00:00+00:00  验证备份迁移  备份已迁移且逐文件校验通过
+2026-11-25T10:00:01+00:00  迁移与校验程序文件  程序文件迁移与校验通过
+2026-11-25T10:00:03+00:00  执行重启脚本  重启命令退出码为 0
+2026-11-25T10:00:06+00:00  检查进程和端口  应用进程和监听端口检查通过
+2026-11-25T10:03:06+00:00  检查本次启动日志  在 180 秒内未发现新增启动成功文本
+
+技术详情（供维护人员定位）
+Traceback (most recent call last):
+  File "[源码目录]\.work\make-error-example.py", line 14, in <module>
+    raise TimeoutError('启动日志检查超时：180 秒内没有匹配“启动成功”或“start account-service success”')
+TimeoutError: 启动日志检查超时：180 秒内没有匹配“启动成功”或“start account-service success”

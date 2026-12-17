@@ -1,0 +1,118 @@
+name: Test and build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  test:
+    name: Linux tests and repository checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Validate repository and shell scripts
+        run: |
+          python scripts/repository.py
+          for file in scripts/*.sh; do bash -n "$file"; done
+      - name: Run JavaScript tests
+        run: |
+          for file in tests/test_*.cjs; do node "$file"; done
+      - name: Prepare isolated test dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements-dev.txt
+          .venv/bin/python -m pip check
+          .venv/bin/python scripts/download_wheels.py --target linux-cp311
+      - name: Run Python tests
+        run: .venv/bin/python -m pytest -q -rs
+
+  build:
+    name: Build Windows and offline packages
+    runs-on: windows-latest
+    timeout-minutes: 25
+    outputs:
+      artifact: ${{ steps.packages.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          architecture: x64
+      - name: Install build tools
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\python.exe -m pip install -r requirements.lock PyInstaller==6.16.0
+          .\.venv\Scripts\python.exe -m pip check
+      - name: Fetch Linux x64 and macOS ARM64 and x64 wheels
+        run: .\.venv\Scripts\python.exe scripts/download_wheels.py
+      - name: Build and smoke test Windows executable
+        run: |
+          .\scripts\build_windows.ps1 -Python .\.venv\Scripts\python.exe
+          .\dist\field-deploy\field-deploy.exe --help
+      - name: Package five distributions
+        run: .\.venv\Scripts\python.exe scripts/package_release.py
+      - name: Verify archives, dependencies and SHA-256
+        run: .\.venv\Scripts\python.exe scripts/verify_release.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: packages
+        with:
+          name: field-deploy-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            releases/field-deploy-*.zip
+            releases/field-deploy-*.tar.gz
+            releases/SHA256SUMS-*.txt
+            releases/release-manifest-*.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  smoke:
+    name: Install Linux artifact offline
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          merge-multiple: true
+      - name: Check hashes and run packaged CLI with no package index
+        env:
+          PIP_NO_INDEX: "1"
+        run: |
+          sha256sum -c SHA256SUMS-*.txt
+          tar -xzf field-deploy-*-linux-x64-py311.tar.gz
+          cd field-deploy
+          bash scripts/install_linux.sh
+          .venv/bin/python -m pip check
+          .venv/bin/python -m field_deploy --help
+          .venv/bin/python -m field_deploy template /tmp/field-deploy-template.xlsx
+          test -s /tmp/field-deploy-template.xlsx

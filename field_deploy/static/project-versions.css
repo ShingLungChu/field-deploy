@@ -1,0 +1,84 @@
+/* Project version coverage and local inventory corrections. */
+.version-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.version-metric{padding:16px 17px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;white-space:normal;text-align:left;background:white;border:1px solid var(--line);border-radius:10px}
+.version-metric:hover{background:#f7fbfc;border-color:#83bcbd}
+.version-metric span{font-weight:600;font-size:13px;color:#305067}
+.version-metric strong{font-size:27px;line-height:1.3;color:#0b4751;font-variant-numeric:tabular-nums}
+.version-metric[data-state=multiple] strong,.version-metric[data-state=different] strong{color:#a95713}
+.version-metric em{font-size:15px;font-weight:500;color:var(--muted);font-style:normal}
+.version-metric small,.report-tabs small{font-size:12px;font-weight:400;color:var(--muted);line-height:1.55}
+.project-report-card{padding:0;overflow:hidden}
+.report-tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 18px;border-bottom:1px solid var(--line)}
+.report-tabs .view-tabs{margin:0;padding:0;border:0}
+.report-controls{padding:14px 18px 0}
+.report-controls .list-filters{padding:0}
+.report-controls .field,.report-controls select{min-width:0;max-width:100%}
+.report-controls .hint{margin:6px 0 14px}
+.report-content .table-wrap{border-radius:0}
+.report-content .list-pager{padding:12px 18px}
+.report-content .version-report-table{width:100%;min-width:760px}
+.version-report-table td{padding:14px 16px;vertical-align:middle;overflow-wrap:anywhere}
+.version-report-table td:first-child{max-width:280px}
+.version-report-table small,.package-instances small{display:block;margin-top:4px;font-size:12px}
+.version-report-table .tag,.package-details .tag{margin:2px 2px 2px 0;white-space:nowrap}
+.tag.unknown-version{background:#eef1f9;color:#4e568a}
+.report-controls:has(#report-app) .list-filters{margin-bottom:8px}
+.package-grid:focus-visible,.package-details .version-scroll:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.report-content .version-report-table.package-versions{min-width:1110px;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.package-versions :is(th,td){padding:12px 10px;overflow-wrap:anywhere;text-align:left;vertical-align:middle;font-size:12px}
+.package-versions th{color:#435c70;font-weight:600}
+.package-versions :is(th,td):first-child{width:8%;padding-left:16px}
+.package-versions th:nth-child(2){width:13%}
+.package-versions th:nth-child(3){width:16%}
+.package-versions th:nth-child(4){width:10%}
+.package-versions th:nth-child(5){width:9%}
+.package-versions th:nth-child(6){width:10%}
+.package-versions th:nth-child(7){width:9%}
+.package-versions th:nth-child(9){width:106px}
+.package-versions :is(th,td):last-child{position:sticky;right:0;z-index:1;text-align:center;box-shadow:-1px 0 var(--line);padding-inline:4px}
+.package-versions td:last-child{background:var(--surface)}
+.package-versions tbody tr:is(:hover,:focus-within) td{background:#f5fafb}
+.package-versions [data-package-details]{font-weight:600;white-space:nowrap;min-height:38px}
+.package-versions td:first-child,.package-versions .report-time{color:#495f71}
+.package-versions .report-time{font-variant-numeric:tabular-nums}
+.package-versions td small{color:#526b7d;font-size:12px}
+.package-versions code,.package-versions .mono{font-size:12px;white-space:normal}
+.report-version{display:inline-block;color:var(--teal-dark);background:var(--tint);border-radius:5px;font-size:12px;font-weight:600;max-width:100%;padding:3px 7px;overflow-wrap:anywhere}
+.report-version.unknown-version{background:#eef1f9;color:#4e568a}
+.package-versions td small.version-conflict{color:#a34d0d;font-weight:500}
+@media(pointer:coarse){.package-versions [data-package-details]{min-height:44px}}
+.report-note{padding:12px 18px 16px;border-top:1px solid var(--line);margin:0}
+dialog.app-modal:has(.package-details){width:min(980px,calc(100vw - 28px));max-width:calc(100vw - 28px)}
+.package-details .version-scroll{max-height:min(45vh,490px)}
+.distribution-filter{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;margin-bottom:14px}
+.package-details .list-pager.single-page{display:none}
+.package-details .package-instances{min-width:700px;width:100%;table-layout:fixed}
+.package-details .package-instances :is(td,th){white-space:normal;overflow-wrap:anywhere;vertical-align:top;padding:12px;font-size:12px}
+.package-instances th{position:sticky;top:0;background:#f2f7fa;z-index:1;color:#42576a}
+.package-instances th:first-child{width:18%}
+.package-instances th:nth-child(2){width:17%}
+.package-instances th:last-child{width:18%}
+.package-instances .jar-name{font-weight:600}
+.package-instances code{white-space:normal;font-size:12px;overflow-wrap:anywhere}
+.package-instances summary{color:var(--teal);font-size:12px;cursor:pointer;margin-top:5px;padding:4px 0}
+.package-instances details[open]{padding:0 10px 10px;background:#f6f9fb;border-radius:6px}
+.package-details .list-filters{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.package-details .list-filters .field{flex:1 1 180px}
+.version-scroll .version-table.version-editable{min-width:520px}
+.version-scroll .version-table.version-editable :is(th,td):first-child{width:43%}
+.version-scroll .version-table.version-editable :is(th,td):last-child{width:70px}
+.version-scroll .version-remove{color:#aa2636;border:0;background:transparent;padding:4px 6px;min-height:28px}
+.version-scroll .version-remove:hover{background:#fff0f1}
+dialog.app-modal.jar-removal{width:min(520px,calc(100vw - 26px))}
+.jar-remove-body{padding:18px 24px 0}
+.jar-remove-body .connection{padding:14px}
+.jar-remove-body code{overflow-wrap:anywhere;white-space:normal}
+.jar-removal .dialog-footer{margin:16px 0 0}
+@media(max-width:1160px){.version-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ .version-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .version-metric{padding:12px}
+ .report-tabs{padding:8px 12px}
+ .report-controls{padding-inline:12px}
+ .version-metric:last-child{grid-column:1/-1}
+}

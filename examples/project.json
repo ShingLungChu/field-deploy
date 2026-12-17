@@ -1,0 +1,17 @@
+{
+  "id": "demo",
+  "name": "现场演示项目",
+  "backup_root": "/data/field-deploy-backups",
+  "staging_root": "/tmp/field-deploy",
+  "servers": [{"id":"app-01","host":"192.0.2.10","alias":"示例业务服务器","port":22,"username":"deploy","password":"","host_key":""}],
+  "applications": [{
+    "id": "account-service", "name": "account-service", "server_id": "app-01",
+    "directory": "/data/apps/account-service", "port":6002, "additional_ports":[16002],
+    "version":"1.29.0", "process_keyword":"account-service", "restart_args":[],
+    "log_path":"/data/apps/account-service/logs/app.log", "log_encoding":"utf-8",
+    "success_patterns":["启动成功", "start {applicationName} success"],
+    "timeout_seconds":180, "protected_dirs":["bin","config","logs"],
+    "jar_target":"account-service.jar",
+    "nacos":{"enabled":false,"url":"","service":"account-service","namespace":"","group":"DEFAULT_GROUP","cluster":"","instance_ip":"","instance_port":6002,"access_token":""}
+  }]
+}

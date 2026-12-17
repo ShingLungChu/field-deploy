@@ -1,0 +1,55 @@
+/* Project maintenance shares the workbench drawer and paging controls. */
+.template-menu{position:relative;z-index:6}
+.template-menu summary{list-style:none;cursor:pointer;background:white;color:var(--ink);border:1px solid #cbd9df;border-radius:6px;padding:7px 12px;font-size:12px;min-height:34px;display:flex;align-items:center;gap:12px}
+.template-menu summary::after{content:"";width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;margin-top:-3px}
+.template-menu[open] summary,.template-menu summary:hover{border-color:var(--teal);color:var(--teal)}
+.template-options{position:absolute;right:0;top:calc(100% + 6px);background:white;border:1px solid var(--line);padding:5px;width:242px;border-radius:9px;box-shadow:0 12px 32px #0b273b20}
+.template-options button{border:0;text-align:left;display:block;width:100%;padding:11px;font-size:13px}
+.template-options button:hover{background:var(--tint)}
+.template-options small,.inventory-item small,.host-item small,.review-info small{display:block;font-weight:400;margin-top:3px;font-size:12px;overflow-wrap:anywhere}
+td .remove-configuration{color:#a32b35}td .remove-configuration:hover{background:#fff0f1}
+button.primary.remove-confirm{background:#a32b35;border-color:#a32b35}
+button.primary.remove-confirm:hover{background:#88212b}
+.maintenance .picker-tools,.maintenance .maint-count,.result-title,.module-select,.result-title label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.maintenance .picker-tools{align-items:flex-end}
+.maintenance .picker-tools .field,.maintenance .picker-tools input[type=search],.module-select select{flex:1;min-width:170px}
+.maintenance .picker-tools select{width:auto;max-width:100%}
+.maint-count,.result-title{justify-content:space-between}
+.maint-count{font-size:12px;color:var(--muted);margin:14px 0 8px}
+.maint-count>span:first-child{color:var(--teal);font-weight:600}
+.maintenance .host-picker{min-width:0;border:0;padding:0;margin:0}
+.host-picker legend{padding:0;margin:0 0 6px;font-size:13px;font-weight:600}
+.inventory-item [data-error-download]{margin-top:8px}
+.host-list{max-height:42dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px}
+.host-list>.hint{padding:0 12px}
+.host-item{display:grid;grid-template-columns:18px minmax(0,1fr) minmax(100px,.85fr) auto;gap:12px;align-items:center;font-size:13px;padding:11px 12px;border-bottom:1px solid var(--line);margin:0;cursor:pointer;overflow-wrap:anywhere}
+.host-item:last-child{border-bottom:0}
+.host-item:has(:checked),.host-item:hover{background:#f0f8f8}
+.maintenance input[type=checkbox],.module-select label,.result-title label{margin:0}
+.maintenance .scan-field{margin-top:14px}
+.scan-field textarea{width:100%;resize:vertical;min-height:62px;font-family:Consolas,monospace}
+#maint-progress{color:var(--teal);font-size:13px;margin-top:12px}
+.inventory-item{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:10px 0;overflow-wrap:anywhere}
+.inventory-item:has([data-accept]:checked){border-color:#87b9b7;box-shadow:inset 3px 0 var(--teal)}
+.inventory-item .result-title label{font-size:13px;min-width:0;flex:1}
+.inventory-item p,.inventory-item code{font-size:12px;display:block;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.inventory-meta{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:12px;color:#334e60;margin:10px 0 6px}
+.module-select{margin-top:10px}
+.module-select label{font-size:12px}
+.review-reason{margin-top:8px;font-size:12px;color:var(--teal)}
+.boot-summary{padding:7px 10px;background:var(--tint);border-radius:6px;margin:9px 0;color:var(--teal);font-size:12px}
+.boot-summary summary{cursor:pointer;font-weight:600}
+.boot-summary dl{display:grid;grid-template-columns:minmax(120px,165px) 1fr;gap:6px 12px;color:var(--ink);font:12px/1.6 Consolas,monospace}
+.boot-summary dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.boot-changes{color:#885418}
+.boot-jvm{grid-column:1/-1;min-width:0}
+#boot-editor .field label{overflow-wrap:anywhere}
+@media(max-width:530px){.boot-summary dl{grid-template-columns:1fr;gap:2px}.boot-summary dd{margin-bottom:6px}}
+@media(max-width:760px){
+  .template-options{left:0;right:auto;max-width:calc(100vw - 40px)}
+  .host-item{grid-template-columns:18px 1fr auto;gap:4px 10px}
+  .host-item .mono{grid-column:2;grid-row:2}
+  .host-item .tag{grid-column:3;grid-row:1}
+  .maintenance .picker-tools .field{flex-basis:100%}
+  .inventory-item{padding:12px}
+}

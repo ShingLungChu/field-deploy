@@ -1,0 +1,39 @@
+/* Application inventories and full-release decisions. */
+.version-head,.prefix-tags,.prefix-entry{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.version-head{justify-content:space-between;background:var(--tint);border-radius:8px;padding:14px;overflow-wrap:anywhere}
+.version-head small,.version-table small{display:block;margin-top:5px}
+.version-controls{margin:18px 0 12px}
+.version-controls label,.release-options label{display:block;font-weight:600;font-size:13px}
+.version-controls select,.release-options select{width:100%;margin-top:6px}
+#version-appendix,#version-records,.version-result,.release-options,.release-review{min-width:0}
+#version-records{padding-top:12px}
+#version-records .list-filters{display:flex;align-items:end;flex-wrap:wrap;gap:8px}
+#version-records .list-filters .field{flex:1;min-width:145px}
+.version-scroll{max-width:100%;overflow:auto;max-height:min(380px,42vh);border:1px solid var(--line);border-radius:8px}
+.version-scroll .version-table{min-width:420px;width:100%;table-layout:fixed;margin:0;font-size:13px}
+.version-scroll .version-table :is(th,td){padding:12px;overflow-wrap:anywhere;white-space:normal;text-align:left;vertical-align:top}
+.version-scroll .version-table :is(th,td):first-child{width:52%}
+.version-scroll .version-table th{position:sticky;top:0;z-index:1;background:#f2f7fa}
+.version-scroll .version-table small,.version-scroll .version-table code{font-size:12px;white-space:normal;overflow-wrap:anywhere}
+.version-scroll .version-table summary{color:var(--teal);font-size:11px;font-weight:500;padding:4px 0;cursor:pointer}
+.version-scroll .version-table .tag{white-space:normal;overflow-wrap:anywhere}
+.prefix-section{margin:20px 0 26px}
+.prefix-section h3 small{font-weight:400;margin-left:12px}
+.prefix-tags{margin-top:10px}
+.prefix-tags :is(code,button){background:var(--tint);border:1px solid #c8e2e2;color:#075d61;display:inline-flex;align-items:center;border-radius:6px;font:13px/1.5 Consolas,monospace;padding:6px 11px;overflow-wrap:anywhere}
+.prefix-tags button:hover{background:#ffeff0;border-color:#ebccce;color:#902127}
+.prefix-entry{align-items:start;margin-top:10px}
+.prefix-entry .field{flex:1;min-width:130px}
+.prefix-entry button{margin-top:24px}
+.release-options:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;background:var(--tint);border:1px solid #c6e3e1;padding:14px;border-radius:8px}
+.release-options small{grid-column:1/-1;white-space:normal;line-height:1.65;color:#365660}
+td .release-options:not([hidden]){grid-template-columns:1fr;min-width:158px;padding:8px;gap:8px}
+.release-review{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:9px}
+.release-review>details{border-top:1px solid var(--line);margin-top:10px;padding:10px 0 0}
+.release-review>details>summary{cursor:pointer;font-weight:600;font-size:13px}
+.release-review>details>summary b{margin-left:5px;color:var(--teal);background:var(--tint);padding:2px 8px;border-radius:5px}
+@media(max-width:700px){.release-options:not([hidden]){grid-template-columns:1fr}.version-scroll .version-table :is(td,th){padding:9px}}
+.prefix-required{color:#bc3642}
+.release-warnings{padding-left:28px;line-height:1.85}
+.release-warnings li+li{margin-top:4px}
+.release-review .deployment-list>h3:first-child{display:none}
