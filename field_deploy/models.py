@@ -15,6 +15,14 @@ def identifier(value: str) -> str:
     return value
 
 
+def nonblank_name(value: str) -> str:
+    """Use a plain function so Pydantic never rebinds another model's classmethod."""
+    value = value.strip()
+    if not value:
+        raise ValueError("名称不能为空")
+    return value
+
+
 def absolute_dir(value: str) -> str:
     path = PurePosixPath(value)
     if not value.startswith("/") or ".." in path.parts or "\x00" in value or "\n" in value:
@@ -45,12 +53,7 @@ class Module(Model):
 
     _id = field_validator("id")(identifier)
 
-    @field_validator("name")
-    @classmethod
-    def nonblank(cls, value):
-        if not value.strip():
-            raise ValueError("名称不能为空")
-        return value.strip()
+    _name = field_validator("name")(nonblank_name)
 
 
 class Server(Model):
@@ -140,7 +143,7 @@ class Application(Model):
 
     _id = field_validator("id", "server_id")(identifier)
     _directory = field_validator("directory")(absolute_dir)
-    _name = field_validator("name")(Module.nonblank)
+    _name = field_validator("name")(nonblank_name)
 
     @field_validator("java_home")
     @classmethod
@@ -222,6 +225,7 @@ class Project(Model):
 
     _id = field_validator("id")(identifier)
     _paths = field_validator("backup_root", "staging_root")(absolute_dir)
+    _name = field_validator("name")(nonblank_name)
 
     @field_validator("business_extra_prefixes")
     @classmethod
@@ -232,7 +236,6 @@ class Project(Model):
     @property
     def business_prefixes(self):
         return normalize_business_prefixes() + self.business_extra_prefixes
-    _name = field_validator("name")(Module.nonblank)
 
     @model_validator(mode="before")
     @classmethod

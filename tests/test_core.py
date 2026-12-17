@@ -15,7 +15,7 @@ from field_deploy.api import create_app
 from field_deploy.crypto import Vault
 from field_deploy.engine import Engine
 from field_deploy.excel import export_workbook, import_workbook
-from field_deploy.models import Application, Project, Server
+from field_deploy.models import Application, Module, Project, Server
 from field_deploy.store import Store
 
 
@@ -40,6 +40,20 @@ def store(tmp_path, project):
     s.unlock("test-master-passphrase")
     s.save_project(project)
     return s
+
+
+@pytest.mark.parametrize("model,fields", [
+    (Module, {}),
+    (Application, {"server_id": "srv", "directory": "/data/apps/demo"}),
+    (Project, {}),
+])
+def test_shared_name_validator_handles_input_and_assignment(model, fields):
+    instance = model(id="demo", name="  项目甲  ", **fields)
+    assert instance.name == "项目甲"
+    instance.name = "  项目乙  "
+    assert instance.name == "项目乙"
+    with pytest.raises(ValueError, match="名称不能为空"):
+        instance.name = "   "
 
 
 def test_sm4_standard_known_vector():
